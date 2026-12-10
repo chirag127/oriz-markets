@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "oriz-markets",
+  "compatibility_date": "2026-12-11",
+  "assets": {
+    "directory": "./out",
+    "base_path": "/markets",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash",
+    "run_worker_first": false
+  },
+  // Preview on workers.dev only in this stage. Do NOT attach oriz.in routes here.
+  "workers_dev": true
+}

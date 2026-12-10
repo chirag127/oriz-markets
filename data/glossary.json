@@ -1,0 +1,416 @@
+[
+  {
+    "id": "pe-ratio",
+    "term": "Price-to-Earnings Ratio (P/E)",
+    "short": "P/E",
+    "category": "Valuation",
+    "formula": "Market Price per Share / Earnings per Share (EPS)",
+    "definition": "Shows how many rupees investors pay for every ₹1 of a company's annual net profit. Lower P/E can indicate cheapness or slow growth; higher P/E prices in faster future earnings.",
+    "example": "A stock trading at ₹400 with trailing EPS of ₹20 has a P/E of 20x."
+  },
+  {
+    "id": "pb-ratio",
+    "term": "Price-to-Book Ratio (P/B)",
+    "short": "P/B",
+    "category": "Valuation",
+    "formula": "Market Price per Share / Book Value per Share",
+    "definition": "Compares a stock's market price to its accounting net asset value (equity minus liabilities). Especially useful for Indian banks, NBFCs and PSU financiers.",
+    "example": "A PSU bank at ₹150 with book value ₹125 trades at 1.2x P/B."
+  },
+  {
+    "id": "ev-ebitda",
+    "term": "Enterprise Value to EBITDA (EV/EBITDA)",
+    "short": "EV/EBITDA",
+    "category": "Valuation",
+    "formula": "(Market Cap + Total Debt - Cash) / EBITDA",
+    "definition": "Capital-structure-neutral valuation multiple that accounts for debt and cash. Useful when comparing capital-heavy businesses like telecom, power, steel and oil.",
+    "example": "A firm with ₹10,000 cr EV and ₹1,250 cr EBITDA trades at 8x EV/EBITDA."
+  },
+  {
+    "id": "ps-ratio",
+    "term": "Price-to-Sales Ratio (P/S)",
+    "short": "P/S",
+    "category": "Valuation",
+    "formula": "Market Capitalisation / Annual Revenue",
+    "definition": "Values a company against its top-line revenue. Helpful for cyclical or temporarily low-margin businesses where P/E is distorted.",
+    "example": "Market cap ₹2,000 cr on ₹1,000 cr sales gives a P/S of 2.0x."
+  },
+  {
+    "id": "peg-ratio",
+    "term": "Price/Earnings-to-Growth Ratio (PEG)",
+    "short": "PEG",
+    "category": "Valuation",
+    "formula": "P/E Ratio / Expected Annual EPS Growth Rate (%)",
+    "definition": "Adjusts P/E for earnings growth. A PEG near or below 1 is traditionally treated as reasonable for growth-at-a-reasonable-price (GARP) screens.",
+    "example": "A P/E of 24x with 20% annual EPS growth yields a PEG of 1.2."
+  },
+  {
+    "id": "earnings-yield",
+    "term": "Earnings Yield (E/P)",
+    "short": "E/P",
+    "category": "Valuation",
+    "formula": "EPS / Share Price = 1 / P/E",
+    "definition": "The inverse of P/E, expressed as a percentage. Makes it easy to compare equity cheapness directly against the 10-year India G-Sec bond yield.",
+    "example": "At a P/E of 20x, the earnings yield is 5.0%."
+  },
+  {
+    "id": "fcf-yield",
+    "term": "Free Cash Flow Yield",
+    "short": "FCF Yield",
+    "category": "Valuation",
+    "formula": "(Operating Cash Flow - Capex) / Market Cap",
+    "definition": "Measures actual cash left over after maintenance and expansion capital expenditure relative to market capitalisation.",
+    "example": "₹500 cr free cash flow on a ₹10,000 cr market cap equals a 5% FCF yield."
+  },
+  {
+    "id": "buffett-indicator",
+    "term": "Buffett Indicator (Market Cap to GDP)",
+    "short": "Mcap/GDP",
+    "category": "Valuation",
+    "formula": "Total Listed Market Capitalisation / Nominal GDP × 100",
+    "definition": "Macro valuation gauge comparing the total value of all listed Indian stocks against India's annual GDP. Higher readings indicate pricier broad-market valuations.",
+    "example": "If total BSE market cap is ₹440 lakh cr and GDP is ₹320 lakh cr, the ratio is 137.5%."
+  },
+  {
+    "id": "value-50-score",
+    "term": "Nifty500 Value 50 Score",
+    "short": "Value Score",
+    "category": "Valuation",
+    "formula": "avg z-score of (E/P, B/P, S/P, Div Yield) -> (1 + z) if z > 0 else 1 / (1 - z)",
+    "definition": "Cross-sectional multi-factor cheapness score used by NSE's Nifty500 Value 50 index. Higher transformed scores indicate cheaper stocks relative to peers.",
+    "example": "A stock with average factor z-score +1.2 receives a Value Score of 2.20."
+  },
+  {
+    "id": "graham-number",
+    "term": "Graham Number & Defensive Screen",
+    "short": "Graham",
+    "category": "Valuation",
+    "formula": "sqrt(22.5 × EPS × Book Value per Share)",
+    "definition": "Benjamin Graham's upper-bound fair value estimate for conservative value investors, combining P/E ≤ 15 and P/B ≤ 1.5 (product ≤ 22.5).",
+    "example": "EPS ₹20 and Book Value ₹200 give a Graham Number of ₹300."
+  },
+  {
+    "id": "magic-formula",
+    "term": "Greenblatt Magic Formula Rank",
+    "short": "Magic Formula",
+    "category": "Valuation",
+    "formula": "Rank(EBIT / Enterprise Value) + Rank(Return on Capital)",
+    "definition": "Joel Greenblatt's two-factor ranking that looks for good businesses (high ROCE) selling at cheap prices (high earnings yield).",
+    "example": "A company ranked 40th on earnings yield and 35th on ROCE gets a combined score of 75."
+  },
+  {
+    "id": "roe",
+    "term": "Return on Equity (ROE)",
+    "short": "ROE",
+    "category": "Profitability",
+    "formula": "Net Profit / Shareholders' Equity × 100",
+    "definition": "Measures how efficiently a company generates net profit from shareholders' capital. High ROE backed by low debt signals a durable franchise.",
+    "example": "₹180 cr net profit on ₹1,000 cr equity equals 18% ROE."
+  },
+  {
+    "id": "roce",
+    "term": "Return on Capital Employed (ROCE)",
+    "short": "ROCE",
+    "category": "Profitability",
+    "formula": "EBIT / (Total Assets - Current Liabilities) × 100",
+    "definition": "Measures pre-tax operating return on both equity and debt capital. Preferred over ROE for non-financial firms because debt cannot artificially inflate it.",
+    "example": "₹300 cr EBIT on ₹1,500 cr capital employed equals 20% ROCE."
+  },
+  {
+    "id": "ebitda-margin",
+    "term": "EBITDA Margin",
+    "short": "EBITDA %",
+    "category": "Profitability",
+    "formula": "EBITDA / Revenue × 100",
+    "definition": "Operating cash profitability before interest, taxes, depreciation and amortisation. Useful to track pricing power over quarters.",
+    "example": "₹250 cr EBITDA on ₹1,000 cr revenue is a 25% EBITDA margin."
+  },
+  {
+    "id": "net-profit-margin",
+    "term": "Net Profit Margin (PAT Margin)",
+    "short": "PAT %",
+    "category": "Profitability",
+    "formula": "Profit After Tax / Revenue × 100",
+    "definition": "Share of each rupee of sales that reaches shareholders after all operating costs, interest and taxes.",
+    "example": "₹120 cr PAT on ₹1,000 cr sales equals a 12% net margin."
+  },
+  {
+    "id": "debt-to-equity",
+    "term": "Debt-to-Equity Ratio (D/E)",
+    "short": "D/E",
+    "category": "Profitability",
+    "formula": "Total Borrowings / Shareholders' Equity",
+    "definition": "Shows financial leverage. Non-financial firms with D/E below 0.5 generally carry lower balance-sheet risk during downturns. Not used directly for banks/NBFCs.",
+    "example": "₹400 cr debt and ₹1,000 cr equity give a D/E ratio of 0.40."
+  },
+  {
+    "id": "interest-coverage",
+    "term": "Interest Coverage Ratio",
+    "short": "ICR",
+    "category": "Profitability",
+    "formula": "EBIT / Annual Interest Expense",
+    "definition": "How many times a company's operating profit covers its annual interest bill. Below 2x signals tight debt servicing headroom.",
+    "example": "₹500 cr EBIT with ₹50 cr interest expense gives 10x coverage."
+  },
+  {
+    "id": "promoter-holding",
+    "term": "Promoter Holding & Pledge %",
+    "short": "Promoter",
+    "category": "Profitability",
+    "formula": "Promoter Shares / Total Shares; Pledged Shares / Promoter Shares",
+    "definition": "Percentage of shares owned by founding promoters, and the share of that stake pledged as loan collateral. High promoter pledge increases forced-selling risk.",
+    "example": "55% promoter holding with 0% pledge means founders have aligned skin in the game without collateral risk."
+  },
+  {
+    "id": "xirr",
+    "term": "Extended Internal Rate of Return (XIRR)",
+    "short": "XIRR",
+    "category": "Mutual Funds",
+    "formula": "Rate r where sum(CF_i / (1 + r)^((d_i - d_0)/365)) = 0",
+    "definition": "True annualised return for investments with multiple or irregular dates, such as monthly SIPs, top-ups and partial redemptions.",
+    "example": "12 monthly SIPs of ₹10,000 worth ₹1,29,000 after a year produce ~14.2% XIRR."
+  },
+  {
+    "id": "cagr",
+    "term": "Compound Annual Growth Rate (CAGR)",
+    "short": "CAGR",
+    "category": "Mutual Funds",
+    "formula": "(Ending Value / Beginning Value)^(1 / Years) - 1",
+    "definition": "Smoothed annualised growth rate of a single lump-sum investment over a multi-year period, ignoring interim volatility.",
+    "example": "₹1 lakh growing to ₹2 lakh in 5 years equals 14.87% CAGR."
+  },
+  {
+    "id": "ter",
+    "term": "Total Expense Ratio (TER)",
+    "short": "TER",
+    "category": "Mutual Funds",
+    "formula": "Annual Fund Operating Expenses / Average Daily Net Assets",
+    "definition": "Yearly management, administration and distributor fee deducted daily from a mutual fund's NAV. Direct plans have lower TER than Regular plans because they exclude distributor commissions.",
+    "example": "A 1% TER gap between Direct (0.5%) and Regular (1.5%) can cut 20-year SIP wealth by over 10%."
+  },
+  {
+    "id": "nav",
+    "term": "Net Asset Value (NAV)",
+    "short": "NAV",
+    "category": "Mutual Funds",
+    "formula": "(Market Value of Securities + Cash - Liabilities) / Total Units",
+    "definition": "Per-unit price of a mutual fund declared at the end of each business day. A low ₹10 NFO NAV is not cheaper than a ₹100 existing fund NAV.",
+    "example": "Investing ₹10,000 at an NAV of ₹50 allots 200 units."
+  },
+  {
+    "id": "aum",
+    "term": "Assets Under Management (AUM)",
+    "short": "AUM",
+    "category": "Mutual Funds",
+    "formula": "Total Market Value of All Investor Money in a Scheme",
+    "definition": "Size of a mutual fund scheme in rupee crore. Very large AUM can make nimble small-cap stock picking harder; very tiny AUM can carry higher TER.",
+    "example": "A flexi-cap fund managing ₹85,000 cr has a large-cap liquidity tilt by necessity."
+  },
+  {
+    "id": "exit-load",
+    "term": "Exit Load",
+    "short": "Exit Load",
+    "category": "Mutual Funds",
+    "formula": "Redemption Value × Exit Load % (within specified holding window)",
+    "definition": "Fee charged by an AMC if you redeem units before a stipulated period (commonly 1% within 365 days for equity funds). Each SIP installment has its own clock.",
+    "example": "Redeeming ₹1,00,000 after 6 months with a 1% exit load deducts ₹1,000."
+  },
+  {
+    "id": "mf-overlap",
+    "term": "Mutual Fund Portfolio Overlap",
+    "short": "Overlap %",
+    "category": "Mutual Funds",
+    "formula": "sum(min(Weight_A(stock), Weight_B(stock)))",
+    "definition": "Measures how much of two mutual funds' portfolios sit in the exact same stocks. High overlap reduces the diversification benefit of holding both schemes.",
+    "example": "If both funds hold HDFC Bank at 9% and 7%, HDFC Bank contributes 7% to overlap."
+  },
+  {
+    "id": "cas",
+    "term": "Consolidated Account Statement (CAS)",
+    "short": "CAS",
+    "category": "Mutual Funds",
+    "formula": "Unified transaction & holding statement from CAMS / KFintech / NSDL / CDSL",
+    "definition": "Official monthly or on-demand statement listing all mutual fund purchases, SIPs, switches and redemptions across AMCs linked to your PAN.",
+    "example": "Exporting CAS transactions to CSV lets you compute portfolio-wide XIRR locally."
+  },
+  {
+    "id": "riskometer",
+    "term": "SEBI Riskometer",
+    "short": "Riskometer",
+    "category": "Mutual Funds",
+    "formula": "6-level scale: Low, Low to Moderate, Moderate, Moderately High, High, Very High",
+    "definition": "Mandatory SEBI risk label printed on every Indian mutual fund factsheet based on equity volatility, credit quality, duration and liquidity.",
+    "example": "Most diversified equity mutual funds carry a 'Very High Risk' riskometer label."
+  },
+  {
+    "id": "rolling-return",
+    "term": "Rolling Return",
+    "short": "Rolling",
+    "category": "Mutual Funds",
+    "formula": "CAGR computed across every overlapping N-year window in history",
+    "definition": "Measures consistency of fund returns without recency bias from a single start or end date.",
+    "example": "A 5-year daily rolling return checks every 5-year period from 2016–2021 through 2021–2026."
+  },
+  {
+    "id": "mmi",
+    "term": "Market Mood Index (MMI)",
+    "short": "MMI",
+    "category": "IPO & Trading",
+    "formula": "0–100 composite sentiment score (<30 Extreme Fear, >70 Extreme Greed)",
+    "definition": "Contrarian Indian equity sentiment gauge combining FII index futures positioning, volatility skew, market breadth, momentum and gold-to-equity demand.",
+    "example": "An MMI reading of 24 indicates Extreme Fear; 76 indicates Extreme Greed."
+  },
+  {
+    "id": "india-vix",
+    "term": "India VIX",
+    "short": "VIX",
+    "category": "IPO & Trading",
+    "formula": "Annualised 30-day implied volatility derived from Nifty 50 options",
+    "definition": "Measures the market's expectation of near-term Nifty 50 price swings. Spikes during panics and drifts low during calm bull runs.",
+    "example": "India VIX at 14 implies roughly ±4% expected monthly swing (~14 / sqrt(12))."
+  },
+  {
+    "id": "gmp",
+    "term": "Grey Market Premium (GMP)",
+    "short": "GMP",
+    "category": "IPO & Trading",
+    "formula": "Indicative Listing Price - IPO Upper Price Band",
+    "definition": "Unofficial, unregulated pre-listing premium quoted in the over-the-counter grey market for an upcoming Indian IPO. Useful as a rough sentiment signal, never a guarantee.",
+    "example": "Upper band ₹200 and GMP ₹40 implies a +20% indicative listing at ₹240."
+  },
+  {
+    "id": "rhp",
+    "term": "Red Herring Prospectus (RHP)",
+    "short": "RHP",
+    "category": "IPO & Trading",
+    "formula": "SEBI-filed IPO disclosure document",
+    "definition": "Official legal filing ahead of an Indian IPO detailing financials, use of proceeds, OFS vs fresh issue split, peer multiples and risk factors.",
+    "example": "Check the RHP to see whether IPO money funds company growth or promoter exits (OFS)."
+  },
+  {
+    "id": "mtf",
+    "term": "Margin Trading Facility (MTF)",
+    "short": "MTF",
+    "category": "IPO & Trading",
+    "formula": "Daily Interest = Funded Amount × (Annual MTF Rate / 365)",
+    "definition": "Broker-funded leverage (up to 4x on SEBI-approved stocks) to hold delivery shares overnight. Interest typically ranges from 6% to 18%+ p.a. and compounds drag quickly.",
+    "example": "Borrowing ₹2 lakh at 15% p.a. costs ~₹82/day in interest regardless of stock return."
+  },
+  {
+    "id": "dp-charges",
+    "term": "DP Sell Charges (Depository Participant)",
+    "short": "DP Charge",
+    "category": "IPO & Trading",
+    "formula": "CDSL/NSDL fee + Broker DP fee + 18% GST per ISIN per sell day",
+    "definition": "Flat per-scrip fee (~₹10 to ₹25 + GST) charged when shares leave your demat account on a delivery sale—even at zero-brokerage discount brokers.",
+    "example": "Selling 1 share of a ₹50 stock still incurs ~₹15.34 DP charge."
+  },
+  {
+    "id": "amc-demat",
+    "term": "Demat AMC & BSDA",
+    "short": "AMC / BSDA",
+    "category": "IPO & Trading",
+    "formula": "Annual Demat Account Maintenance Charge (₹0 to ₹900+ + GST)",
+    "definition": "Yearly upkeep fee charged by your depository participant. SEBI's Basic Services Demat Account (BSDA) caps AMC at ₹0 up to ₹4 lakh holdings and ₹100 up to ₹10 lakh for single-demat holders.",
+    "example": "Checking BSDA eligibility can eliminate ₹300–₹750 annual demat fees."
+  },
+  {
+    "id": "stt",
+    "term": "Securities Transaction Tax (STT)",
+    "short": "STT",
+    "category": "IPO & Trading",
+    "formula": "Statutory tax levied on NSE/BSE equity & F&O trades",
+    "definition": "Government tax collected on every exchange trade—identical across all Indian brokers. Equity delivery pays 0.1% on both buy and sell sides.",
+    "example": "Buying and selling ₹1,00,000 of delivery equity incurs ₹100 STT on each leg."
+  },
+  {
+    "id": "fii-dii",
+    "term": "FII / DII Flows",
+    "short": "FII / DII",
+    "category": "IPO & Trading",
+    "formula": "Daily Net Buy/Sell Value by Foreign & Domestic Institutional Investors",
+    "definition": "Tracks institutional capital moving into or out of Indian equities. Persistent DII SIP inflows often cushion FII selling waves.",
+    "example": "Net FII -₹2,500 cr vs DII +₹3,100 cr leaves net institutional flow positive by ₹600 cr."
+  },
+  {
+    "id": "sharpe-ratio",
+    "term": "Sharpe Ratio",
+    "short": "Sharpe",
+    "category": "Risk & Portfolio",
+    "formula": "(Portfolio Return - Risk-Free Rate) / Portfolio Volatility",
+    "definition": "Excess return earned per unit of total volatility. In India, the ~6.8% 10-year G-Sec yield or 91-day T-bill rate serves as the risk-free benchmark.",
+    "example": "13% expected return, 6.8% risk-free rate and 15% volatility give a Sharpe ratio of 0.41."
+  },
+  {
+    "id": "volatility",
+    "term": "Annualised Volatility (Standard Deviation)",
+    "short": "Volatility",
+    "category": "Risk & Portfolio",
+    "formula": "Daily Return StdDev × sqrt(252)",
+    "definition": "Measures how widely returns swing around their average over a year. Higher volatility means deeper temporary drawdowns even if long-term return is similar.",
+    "example": "Nifty 50 long-term volatility is ~15–17%, while small-caps often exceed 22%."
+  },
+  {
+    "id": "max-drawdown",
+    "term": "Maximum Drawdown (Max DD)",
+    "short": "Max DD",
+    "category": "Risk & Portfolio",
+    "formula": "(Trough Value - Peak Value) / Peak Value × 100",
+    "definition": "Largest peak-to-trough percentage fall in history. Shows the real emotional pain an investor had to endure before recovery.",
+    "example": "A fund falling from ₹100 to ₹65 suffers a -35% drawdown and needs +53.8% to recover."
+  },
+  {
+    "id": "beta",
+    "term": "Beta",
+    "short": "Beta",
+    "category": "Risk & Portfolio",
+    "formula": "Covariance(Stock, Benchmark) / Variance(Benchmark)",
+    "definition": "Sensitivity of a stock or fund to market moves. Beta > 1 amplifies market rallies and falls; Beta < 1 indicates defensive price behaviour.",
+    "example": "A stock with beta 1.3 tends to move ~1.3% for every 1% move in Nifty 50."
+  },
+  {
+    "id": "allocation-drift",
+    "term": "Asset Allocation Drift & Rebalancing",
+    "short": "Drift",
+    "category": "Risk & Portfolio",
+    "formula": "Current Weight % - Target Weight %",
+    "definition": "Difference between a sleeve's live portfolio weight and its intended target after market moves. Rebalancing restores target risk using fresh cash (buy-only) or trimming.",
+    "example": "If equity rallies from 60% to 72% target weight, drift is +12 percentage points."
+  },
+  {
+    "id": "hhi",
+    "term": "Herfindahl-Hirschman Index (Concentration)",
+    "short": "HHI",
+    "category": "Risk & Portfolio",
+    "formula": "sum(Weight_i^2) with weights in percent (0 to 10,000)",
+    "definition": "Quantifies portfolio concentration. A single-asset portfolio scores 10,000; 10 equal sleeves score 1,000.",
+    "example": "A 60/30/10 split scores 3,600 + 900 + 100 = 4,600."
+  },
+  {
+    "id": "dividend-yield",
+    "term": "Dividend Yield & Yield on Cost (YoC)",
+    "short": "Div Yield",
+    "category": "Risk & Portfolio",
+    "formula": "Annual DPS / Current Price (Yield); Annual DPS / Buy Price (YoC)",
+    "definition": "Cash dividend income as a percentage of market price (current yield) or original purchase cost (YoC). In India dividends are taxed at slab rate with 10% TDS above ₹10,000 per company per year.",
+    "example": "₹18 annual dividend on a ₹300 stock is a 6.0% yield; if bought at ₹180, YoC is 10.0%."
+  },
+  {
+    "id": "drip",
+    "term": "Dividend Reinvestment (DRIP)",
+    "short": "DRIP",
+    "category": "Risk & Portfolio",
+    "formula": "New Shares = Post-Tax Dividend / Current Share Price",
+    "definition": "Ploughing post-tax cash dividends back into buying additional shares so future dividends compound on a growing share count.",
+    "example": "Reinvesting a 4% post-tax dividend adds ~4% more shares each year at constant yield."
+  },
+  {
+    "id": "stcg-ltcg",
+    "term": "Equity Capital Gains Tax (STCG & LTCG)",
+    "short": "STCG / LTCG",
+    "category": "Risk & Portfolio",
+    "formula": "STCG (<12m): 20%; LTCG (≥12m): 12.5% above ₹1.25 lakh/yr exemption",
+    "definition": "Indian capital gains tax rates for listed equity shares and equity-oriented mutual funds (≥65% domestic equity) on which STT is paid. Always verify current Finance Act rates.",
+    "example": "₹2.25 lakh equity LTCG in a financial year incurs 12.5% tax on ₹1 lakh = ₹12,500 (+ cess)."
+  }
+]

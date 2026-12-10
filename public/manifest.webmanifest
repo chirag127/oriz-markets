@@ -1,0 +1,22 @@
+{
+  "id": "/markets/",
+  "name": "Oriz Markets",
+  "short_name": "Oriz Markets",
+  "description": "Free browser-only Indian market tools: MMI, Nifty Signal, Stock Screener, IPO GMP, Broker Compare, XIRR, MF Overlap, Expense Ratio, Rebalance and Glossary.",
+  "lang": "en-IN",
+  "dir": "ltr",
+  "start_url": "/markets/",
+  "scope": "/markets/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#171717",
+  "categories": ["finance", "utilities"],
+  "icons": [
+    {
+      "src": "/markets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

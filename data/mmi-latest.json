@@ -1,0 +1,38 @@
+{
+  "source": "tickertape",
+  "value": 65.41,
+  "zone": "Greed",
+  "ts": "2026-12-02T04:54:08+00:00",
+  "source_date": "2026-12-02T04:54:00.667Z",
+  "raw": 59.96,
+  "nifty": 25615.3,
+  "vix": -16.18,
+  "fii": -85117,
+  "comparisons": [
+    {
+      "label": "Yesterday",
+      "value": 69.82,
+      "zone": "Greed",
+      "date": "2026-12-01T00:00:00.000Z"
+    },
+    {
+      "label": "Last week",
+      "value": 59.93,
+      "zone": "Greed",
+      "date": "2026-11-25T00:00:00.000Z"
+    },
+    {
+      "label": "Last month",
+      "value": 50.4,
+      "zone": "Greed",
+      "date": "2026-10-30T00:00:00.000Z"
+    },
+    {
+      "label": "Last year",
+      "value": 37.76,
+      "zone": "Fear",
+      "date": "2025-11-25T00:00:00.000Z"
+    }
+  ],
+  "summary": "Market Mood Index at 65.4 signals greed—well above last year's 38 and last month's 50, yet easing from yesterday's 70, alongside a 16% VIX drop indicating cooling volatility."
+}
