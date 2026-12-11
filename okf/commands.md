@@ -15,6 +15,7 @@ Run from `C:/ws/repos/own/public/oriz-markets`:
 - `pnpm lint` — Biome lint and format check (`biome check .`).
 - `pnpm format` — apply Biome formatting (`biome check --write .`).
 - `pnpm test` — Vitest unit tests covering all 14 tool calculation cores (`tests/unit/markets.test.ts`, `tests/unit/portfolio-lab.test.ts`).
+- `pnpm sync:data` — pull the latest IPO, MMI and Nifty snapshots from the scraper repos into `data/` and `public/data/` (set `GITHUB_TOKEN` to avoid API rate limits).
 - `pnpm build` — Next.js static export via webpack plus `scripts/postbuild.ts`.
 - `pnpm check:budget` — enforces <= 220 KB gzip first-load JS per exported HTML page.
 - `pnpm check:files` — enforces < 19,000 files in `out/` (Workers Free cap is 20,000).

@@ -11,6 +11,7 @@
   },
   "scripts": {
     "dev": "next dev --webpack",
+    "sync:data": "node scripts/sync-market-data.ts",
     "build": "next build --webpack && node scripts/postbuild.ts",
     "preview": "node scripts/serve-out.ts",
     "typecheck": "tsc --noEmit",

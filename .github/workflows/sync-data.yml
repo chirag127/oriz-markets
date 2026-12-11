@@ -1,0 +1,71 @@
+name: Sync market data
+
+# Daily refresh of the IPO, MMI and Nifty snapshots from chirag127/oriz-ipo,
+# oriz-mmi and oriz-nifty-signal (each runs its own scrape cron and commits JSON).
+# Runs after the scrapers (IPO 02:30, Nifty 07:00, MMI 07:30 UTC). Commits and
+# deploys only when the synced data changed. A GITHUB_TOKEN push does not fire
+# deploy.yml, so this workflow deploys itself.
+
+on:
+  schedule:
+    - cron: '30 8 * * *' # 08:30 UTC = 14:00 IST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy-oriz-markets
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Pull latest snapshots
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: pnpm sync:data
+      - name: Detect data change
+        id: diff
+        run: |
+          if git diff --quiet -- data public/data; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "no data change"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            git diff --stat -- data public/data
+          fi
+      - if: steps.diff.outputs.changed == 'true'
+        run: pnpm typecheck
+      - if: steps.diff.outputs.changed == 'true'
+        run: pnpm test
+      - if: steps.diff.outputs.changed == 'true'
+        run: pnpm build
+      - if: steps.diff.outputs.changed == 'true'
+        run: pnpm check:budget
+      - if: steps.diff.outputs.changed == 'true'
+        run: pnpm check:files
+      - name: Commit data
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data public/data
+          git commit -m "data: sync market snapshots $(date -u +'%F %H:%MZ')"
+          git pull --rebase origin main
+          git push
+      - name: Deploy static Worker
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: pnpm exec wrangler deploy
