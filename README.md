@@ -17,6 +17,7 @@ Everything runs locally in your browser with no sign-up and no backend server.
 - **Expense Ratio Drag:** Direct vs Regular TER compounding comparison with year-by-year chart.
 - **Asset Allocation Drift & Rebalance:** Full and buy-only (fresh cash) rebalance trades with concentration index and deterministic portfolio summary.
 - **Dividend Yield & Income:** Yield, yield-on-cost, Indian slab + cess tax, ₹10,000 TDS threshold and DRIP projection.
+- **Portfolio Allocation Lab:** Long-only max Sharpe, min variance, risk parity, max return and risk-profile mixes over 23 planning assets, a 12% return floor, sleeve caps, a 13-question risk questionnaire and a seeded Monte Carlo projection (ported from the retired oriz-portfolio-lab).
 - **Fund Factsheet Summary:** Curated asset sleeve planning notes, regex factsheet metric extractor, and optional client-side AI Q&A.
 - **Indian Market Glossary:** MiniSearch-powered search over 46 Indian market, mutual fund, IPO and broker terms with optional AI follow-up.
 

@@ -14,7 +14,7 @@ Run from `C:/ws/repos/own/public/oriz-markets`:
 - `pnpm typecheck` — strict TypeScript check (`tsc --noEmit`).
 - `pnpm lint` — Biome lint and format check (`biome check .`).
 - `pnpm format` — apply Biome formatting (`biome check --write .`).
-- `pnpm test` — Vitest unit tests covering all 13 tool calculation cores (`tests/unit/markets.test.ts`).
+- `pnpm test` — Vitest unit tests covering all 14 tool calculation cores (`tests/unit/markets.test.ts`, `tests/unit/portfolio-lab.test.ts`).
 - `pnpm build` — Next.js static export via webpack plus `scripts/postbuild.ts`.
 - `pnpm check:budget` — enforces <= 220 KB gzip first-load JS per exported HTML page.
 - `pnpm check:files` — enforces < 19,000 files in `out/` (Workers Free cap is 20,000).

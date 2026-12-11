@@ -15,6 +15,7 @@ const TOOL_SLUGS = [
   'expense-ratio',
   'rebalance',
   'dividend-yield',
+  'portfolio-lab',
   'factsheet',
   'glossary',
 ] as const;
@@ -116,6 +117,20 @@ test('rebalance flow: buy-only mode allocates fresh cash with zero sells', async
   await page.locator('#rb-cash').fill('100000');
   await page.getByLabel('Buy-only').check();
   await expect(page.getByRole('region', { name: 'Rebalance trades' })).not.toContainText('Sell');
+  expect(errors).toEqual([]);
+});
+
+test('portfolio lab flow: switches objective and scores the questionnaire', async ({ page }) => {
+  const errors = trackErrors(page);
+  await page.goto('/markets/portfolio-lab/');
+  const table = page.getByRole('region', { name: 'Suggested allocation' });
+  await expect(table.locator('tbody tr').first()).toBeVisible();
+  await page.locator('#pl-objective').selectOption('riskParity');
+  await expect(table.locator('tbody tr').first()).toBeVisible();
+  for (const select of await page.locator('select[id^="pl-q-"]').all()) {
+    await select.selectOption({ index: 4 });
+  }
+  await expect(page.locator('#pl-score')).toContainText('Aggressive');
   expect(errors).toEqual([]);
 });
 

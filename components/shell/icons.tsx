@@ -6,6 +6,7 @@ import {
   CoinsIcon,
   EyeIcon,
   FileTextIcon,
+  FlaskConicalIcon,
   FunnelIcon,
   GaugeIcon,
   LayersIcon,
@@ -30,4 +31,5 @@ export const TOOL_ICONS: Readonly<Record<MarketToolDef['icon'], LucideIcon>> = {
   coins: CoinsIcon,
   'file-text': FileTextIcon,
   'book-open': BookOpenIcon,
+  flask: FlaskConicalIcon,
 };

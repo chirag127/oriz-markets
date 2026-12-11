@@ -4,7 +4,7 @@ Free browser-only Indian stock market and mutual fund tools served at `oriz.in/m
 
 - **Market pulse:** Market Mood Index (`/markets/mmi/`), Nifty Valuation Signal (`/markets/nifty-signal/`), India IPO GMP Calendar (`/markets/ipo/`).
 - **Screen & compare:** Indian Stock Screener (`/markets/screener/`), Value Watchlist Scorer (`/markets/watchlist/`), Indian Stock Broker Compare (`/markets/brokers/`).
-- **Portfolio tools:** XIRR Calculator (`/markets/xirr/`), Mutual Fund Overlap (`/markets/mf-overlap/`), Expense Ratio Drag (`/markets/expense-ratio/`), Asset Allocation Drift & Rebalance (`/markets/rebalance/`), Dividend Yield (`/markets/dividend-yield/`).
+- **Portfolio tools:** XIRR Calculator (`/markets/xirr/`), Mutual Fund Overlap (`/markets/mf-overlap/`), Expense Ratio Drag (`/markets/expense-ratio/`), Asset Allocation Drift & Rebalance (`/markets/rebalance/`), Dividend Yield (`/markets/dividend-yield/`), Portfolio Allocation Lab (`/markets/portfolio-lab/`).
 - **Research & glossary:** Fund Factsheet Summary (`/markets/factsheet/`), Indian Market Glossary (`/markets/glossary/`).
 
 Read `okf/index.md` first for architecture, commands and decisions.
@@ -23,7 +23,7 @@ Read `okf/index.md` first for architecture, commands and decisions.
 | --- | --- | --- |
 | Type-check | `pnpm typecheck` | no output, exit 0 |
 | Lint and format | `pnpm lint` | `Checked N files in ...ms. No fixes applied.` |
-| Unit tests | `pnpm test` | `Test Files  1 passed (1)` |
+| Unit tests | `pnpm test` | `Test Files  2 passed (2)` |
 | Build | `pnpm build` | `postbuild: verified all assets prefixed with /markets/_next/.` |
 | JS budget | `pnpm check:budget` | `Budget OK (limit 220 KB gzip per page, N pages)` |
 | File count | `pnpm check:files` | `File count OK: N files in ... (limit 19000).` |

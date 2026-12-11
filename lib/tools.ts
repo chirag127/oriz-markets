@@ -30,7 +30,8 @@ export interface MarketToolDef {
     | 'pie-chart'
     | 'coins'
     | 'file-text'
-    | 'book-open';
+    | 'book-open'
+    | 'flask';
   readonly hasAi?: boolean;
   readonly seo: ToolSeoContent;
 }
@@ -534,6 +535,52 @@ export const MARKET_TOOLS: readonly MarketToolDef[] = [
           question: 'What is Yield on Cost (YoC)?',
           answer:
             'Yield on Cost equals annual dividend per share divided by your original purchase price. It rises over time when a company grows its dividend.',
+        },
+      ],
+    },
+  },
+  {
+    slug: 'portfolio-lab',
+    name: 'Portfolio Allocation Lab',
+    shortName: 'Allocation Lab',
+    group: 'portfolio',
+    tagline:
+      'Max Sharpe, min variance, risk parity and risk-profile mixes over 23 assets, with Monte Carlo projections.',
+    description:
+      'Build a long-only mix of Indian and global funds with max Sharpe, min variance, risk parity, max return or a questionnaire-based risk profile, see a 12% return floor, sleeve caps and a seeded Monte Carlo wealth projection.',
+    keywords: [
+      'portfolio optimizer india',
+      'max sharpe portfolio calculator',
+      'risk profile questionnaire india',
+      'monte carlo sip projection',
+    ],
+    icon: 'flask',
+    seo: {
+      howToTitle: 'How to build a portfolio mix in the Allocation Lab',
+      steps: [
+        {
+          title: 'Pick an objective',
+          text: 'Choose max Sharpe, min variance, inverse-volatility risk parity, max return, or a starting mix for your risk profile.',
+        },
+        {
+          title: 'Set the return floor and sleeve caps',
+          text: 'Assets below a 12% forward-return floor are left out unless you include them, and sleeve caps stop any one asset taking over the mix.',
+        },
+        {
+          title: 'Read the projection',
+          text: 'Enter a lump sum, monthly SIP and horizon to see bear, base and bull paths plus a 1,000-path Monte Carlo band.',
+        },
+      ],
+      faqs: [
+        {
+          question: 'Are the expected returns guaranteed?',
+          answer:
+            'No. They are conservative forward planning assumptions, not track records or promises. This tool is for education, not investment advice.',
+        },
+        {
+          question: 'How is the max Sharpe mix found?',
+          answer:
+            'The lab scores 4,000 deterministic long-only sample portfolios in your browser and keeps the one with the best excess return per unit of volatility.',
         },
       ],
     },
