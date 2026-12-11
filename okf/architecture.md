@@ -24,7 +24,7 @@ All routes are statically exported under `basePath: '/markets'` with `trailingSl
 
 ## Shell and vendored kit
 
-- Vendored tarballs from `oriz-kit/.tarballs/` live in `vendor/` and are installed via `file:` dependencies (`@chirag127/layout`, `seo`, `oz-ai`, `ai-settings`, `ads`, `consent`).
+- Vendored tarballs from `oriz-kit/.tarballs/` live in `vendor/` and are installed via `file:` dependencies, matching kit HEAD `83c9487`: `layout` 0.2.0 (collapsible sidebar: 56 px rail, 256 px peek overlay on hover or focus), `oz-ai` 3.0.0 (default chain gpt4free, Pollinations, GrexLabs, on-device, own keys), `ai-settings` 0.2.0, `seo` 0.2.0, `ads` 0.2.0, `consent` 0.2.0. `pnpm-workspace.yaml` overrides `@chirag127/oz-ai` to the vendored 3.0.0 tarball so `ai-settings` uses the same copy.
 - `components/shell/SiteShell.tsx` builds the sidebar on the server; `MarketsShell.tsx` passes `usePathname()` and `next/link` to `@chirag127/layout`.
 - Heavy modules (`recharts` via `LazySeriesChart.tsx`, `@chirag127/ai-settings` + `@chirag127/oz-ai` via `AiPanel.tsx`) load with `next/dynamic({ ssr: false })` to stay well under the 220 KB gzip first-load JS budget.
 

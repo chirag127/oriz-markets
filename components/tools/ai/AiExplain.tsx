@@ -1,20 +1,31 @@
 'use client';
 
-import { AiAssist } from '@chirag127/ai-settings';
-import type { Privacy } from '@chirag127/oz-ai';
+import { AiAssist, privacyFor, useAiSettings } from '@chirag127/ai-settings';
 import { useId, useMemo, useState } from 'react';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
-import { getMarketAiClient, YMYL_AI_DISCLAIMER } from '@/lib/ai';
+import {
+  getMarketAiClient,
+  getMarketAiStore,
+  type MarketAiFeatureId,
+  marketAiFeature,
+  YMYL_AI_DISCLAIMER,
+} from '@/lib/ai';
 
 export interface AiExplainProps {
   /** Facts and computed numbers the answer may use. */
   readonly context: string;
+  /** Which AI feature this panel is. Sets the privacy floor and the user's per-feature privacy choice. */
+  readonly feature: MarketAiFeatureId;
   readonly title?: string;
   readonly placeholder?: string;
-  /** `local` for personal data: only on-device AI may answer. */
-  readonly privacy?: Privacy;
 }
+
+const PRIVACY_NOTES = {
+  any: '',
+  'no-log': 'Private mode: services that may log prompts are skipped. ',
+  local: 'Private mode: only AI that runs on this device can answer. ',
+} as const;
 
 /**
  * Optional follow-up question about numbers the tool already computed. YMYL rule: the AI only explains,
@@ -22,12 +33,16 @@ export interface AiExplainProps {
  */
 export default function AiExplain({
   context,
+  feature,
   title = 'Ask a follow-up question',
   placeholder = 'For example: what does this number mean?',
-  privacy,
 }: AiExplainProps) {
   const id = useId();
+  const store = useMemo(() => getMarketAiStore(), []);
   const client = useMemo(() => getMarketAiClient(), []);
+  const settings = useAiSettings(store);
+  const { floor } = marketAiFeature(feature);
+  const privacy = privacyFor(settings, feature, floor);
   const [question, setQuestion] = useState('');
   const [answer, setAnswer] = useState('');
   const instruction = [
@@ -76,7 +91,7 @@ export default function AiExplain({
         </output>
       )}
       <p className="text-xs text-muted-foreground">
-        {privacy === 'local' ? 'Private mode: only AI that runs on this device can answer. ' : ''}
+        {PRIVACY_NOTES[privacy]}
         {YMYL_AI_DISCLAIMER}
       </p>
     </section>

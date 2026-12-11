@@ -209,6 +209,7 @@ export function NiftySignalTool({ data }: { readonly data: NiftySignalLatest }) 
       </Card>
 
       <AiPanel
+        feature="markets.nifty-signal"
         context={aiContext}
         title="Ask about these valuation numbers"
         placeholder="For example: why is the Buffett indicator high while Nifty 50 PE is near its median?"

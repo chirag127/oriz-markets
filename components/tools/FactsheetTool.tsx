@@ -82,6 +82,7 @@ export function FactsheetTool({
       </Card>
 
       <AiPanel
+        feature="markets.factsheet"
         context={`Pasted factsheet text:\n${text}\n\nFacts found:\n${sentences.join('\n')}`}
         title="Ask about this factsheet"
         placeholder="For example: what does this exit load mean for a SIP?"

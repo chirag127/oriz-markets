@@ -59,6 +59,7 @@ export function GlossaryTool() {
         ))}
       </dl>
       <AiPanel
+        feature="markets.glossary"
         context={results
           .slice(0, 8)
           .map((e) => `${e.term}: ${e.definition} Formula: ${e.formula}`)
