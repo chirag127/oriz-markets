@@ -50,6 +50,10 @@ jobs:
         run: pnpm test
       - if: steps.diff.outputs.changed == 'true'
         run: pnpm build
+        env:
+          NEXT_PUBLIC_CLARITY_ID: ${{ secrets.NEXT_PUBLIC_CLARITY_ID }}
+          NEXT_PUBLIC_POSTHOG_KEY: ${{ secrets.NEXT_PUBLIC_POSTHOG_KEY }}
+          NEXT_PUBLIC_POSTHOG_HOST: ${{ secrets.NEXT_PUBLIC_POSTHOG_HOST }}
       - if: steps.diff.outputs.changed == 'true'
         run: pnpm check:budget
       - if: steps.diff.outputs.changed == 'true'
